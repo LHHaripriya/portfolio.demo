@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L H Hari Priya | CSE (Data Science) Portfolio</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #0f172a;
+            --muted: #475569;
+            --border: #e2e8f0;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        /* Navigation */
+        nav {
+            background: var(--card);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--primary);
+            text-decoration: none;
+        }
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        /* Hero Section with Photo */
+        .hero {
+            max-width: 960px;
+            margin: 3.5rem auto 3rem;
+            padding: 0 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 2.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .profile-pic {
+            width: 190px;
+            height: 190px;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: center top;
+            border: 4px solid var(--card);
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+        }
+        .hero-text {
+            flex: 1;
+            min-width: 280px;
+        }
+        .tag {
+            display: inline-block;
+            background: #dbeafe;
+            color: var(--primary-dark);
+            padding: 0.35rem 0.9rem;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.6rem;
+            letter-spacing: -0.02em;
+        }
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--muted);
+            margin-bottom: 1.5rem;
+        }
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .btn {
+            padding: 0.7rem 1.4rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: background 0.2s;
+        }
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+        }
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+        .btn-outline {
+            border: 1px solid var(--border);
+            background: var(--card);
+            color: var(--text);
+        }
+        .btn-outline:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+        /* Sections */
+        section {
+            max-width: 960px;
+            margin: 0 auto 3.5rem;
+            padding: 0 1.5rem;
+        }
+        h2 {
+            font-size: 1.65rem;
+            margin-bottom: 1.25rem;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 0.45rem;
+        }
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.6rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+        }
+        /* Skills Grid */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 1.25rem;
+        }
+        .skill-box h3 {
+            font-size: 1.05rem;
+            margin-bottom: 0.75rem;
+            color: var(--primary);
+        }
+        .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        .skill-pill {
+            background: #f1f5f9;
+            padding: 0.3rem 0.75rem;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        /* Projects Grid */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+        .project-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .project-card h3 {
+            font-size: 1.15rem;
+            margin-bottom: 0.5rem;
+        }
+        .project-card p {
+            color: var(--muted);
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+        .tech-stack {
+            font-size: 0.8rem;
+            color: var(--primary-dark);
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+        .project-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        .project-link:hover {
+            text-decoration: underline;
+        }
+        /* Contact */
+        .contact-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            justify-content: space-between;
+            align-items: center;
+        }
+        footer {
+            text-align: center;
+            padding: 1.75rem;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 0.9rem;
+            background: var(--card);
+        }
+        @media (max-width: 650px) {
+            .hero { text-align: center; }
+            .btn-group { justify-content: center; }
+            .hero h1 { font-size: 2rem; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#" class="logo">L H Hari Priya</a>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero">
+        <!-- Make sure your photo is saved as profile.jpg in the same folder -->
+        <img src="profile.jpg" alt="L H Hari Priya" class="profile-pic">
+        <div class="hero-text">
+            <span class="tag">CSE (Data Science) Undergraduate</span>
+            <h1>Hi, I'm L H Hari Priya</h1>
+            <p>Computer Science &amp; Engineering (Data Science) student passionate about data analytics, machine learning, algorithms, and classical percussion arts.</p>
+            <div class="btn-group">
+                <a href="#projects" class="btn btn-primary">View My Projects</a>
+                <a href="#contact" class="btn btn-outline">Get in Touch</a>
+            </div>
+        </div>
+    </header>
+
+    <section id="about">
+        <h2>About &amp; Education</h2>
+        <div class="card">
+            <p style="margin-bottom: 0.9rem;">
+                I am pursuing my Bachelor's degree in <strong>Computer Science and Engineering with a specialization in Data Science (CSE-DS)</strong>. My academic interests include data structures, statistical modeling, databases, and building practical software solutions.
+            </p>
+            <p style="margin-bottom: 0.9rem;">
+                Beyond technology, I am deeply dedicated to traditional Indian percussion (Mridanga) and rhythmic compositions (<em>bols</em>), balancing analytical problem-solving with classical music discipline.
+            </p>
+            <p>
+                <strong>Education:</strong> B.E. / B.Tech in CSE (Data Science) &mdash; <em>[Your College / University Name]</em>
+            </p>
+        </div>
+    </section>
+
+    <section id="skills">
+        <h2>Technical Skills</h2>
+        <div class="skills-grid">
+            <div class="card skill-box">
+                <h3>Programming</h3>
+                <div class="skill-list">
+                    <span class="skill-pill">Python</span>
+                    <span class="skill-pill">C</span>
+                    <span class="skill-pill">SQL</span>
+                    <span class="skill-pill">JavaScript</span>
+                </div>
+            </div>
+            <div class="card skill-box">
+                <h3>Data Science &amp; ML</h3>
+                <div class="skill-list">
+                    <span class="skill-pill">Pandas</span>
+                    <span class="skill-pill">NumPy</span>
+                    <span class="skill-pill">Scikit-Learn</span>
+                    <span class="skill-pill">Matplotlib</span>
+                </div>
+            </div>
+            <div class="card skill-box">
+                <h3>Web &amp; Databases</h3>
+                <div class="skill-list">
+                    <span class="skill-pill">HTML5 &amp; CSS3</span>
+                    <span class="skill-pill">Flask</span>
+                    <span class="skill-pill">PostgreSQL</span>
+                </div>
+            </div>
+            <div class="card skill-box">
+                <h3>Tools &amp; OS</h3>
+                <div class="skill-list">
+                    <span class="skill-pill">Git &amp; GitHub</span>
